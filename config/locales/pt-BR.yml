@@ -1,0 +1,24 @@
+pt-BR:
+  project_name: Controle de faturamento
+  actions:
+    select: Selecione...
+    sending: Enviando...
+  buttons:
+    save: Salvar
+    edit: Editar
+    delete: Deletar
+    cancel: Cancelar
+  menu:
+    dashboards: Painéis
+    clients: Clientes
+  locales:
+    en-US: "🇺🇸 Inglês"
+    pt-BR: "🇧🇷 Português (Brasil)"
+  errors:
+    title: Atenção
+    format: "%{attribute} %{message}"
+    messages:
+      required: é obrigatório
+      record_invalid: o registro é inválido
+      blank: não pode estar em branco
+      not_found: recurso não encontrado

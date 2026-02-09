@@ -1,0 +1,57 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bash -lc "yarn build:css || true && yarn build || true && bin/rails server -b 0.0.0.0 -p 3000"
+    volumes:
+      - .:/app:cached
+      - bundle:/app/vendor/bundle
+      - node_modules:/app/node_modules
+      - ./db:/app/db
+      - ./log:/app/log
+      - tmp_volume:/app/tmp
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      REDIS_URL: redis://redis:6379/0
+      BANK_SLIP_ENABLED: true
+      CREDIT_CARD_ENABLED: true
+      PIX_ENABLED: true
+    depends_on:
+      - redis
+
+  sidekiq:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bundle exec sidekiq -C config/schedule.yml
+    volumes:
+      - .:/app:cached
+      - bundle:/app/vendor/bundle
+      - node_modules:/app/node_modules
+      - ./log:/app/log
+      - tmp_volume:/app/tmp
+    environment:
+      RAILS_ENV: development
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+      - web
+
+volumes:
+  bundle:
+  node_modules:
+  tmp_volume:
+  redis_data:

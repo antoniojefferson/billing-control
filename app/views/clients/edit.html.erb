@@ -1,0 +1,7 @@
+<section class='container h-75'>
+  <%= render  'shared/header',
+    title: t('view.client.edit.title')
+  %>
+
+  <%= render  'clients/partials/form', action: :edit, invoiced: @client.invoiced? %>
+</section>

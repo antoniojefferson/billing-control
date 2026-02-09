@@ -1,0 +1,20 @@
+pt-BR:
+  payment_methods:
+    bank_slip:
+      label: Boleto Bancário
+      fields:
+        cpf_cnpj: CPF/CNPJ
+      errors:
+        cpf_cnpj:
+          required: CPF/CNPJ é Obrigatório
+      charge: '[Boleto Bancário] Fatura -> %{invoice} -> Cliente=%{client} -> Boleto bancário emitido'
+en-US:
+  payment_methods:
+    bank_slip:
+      label: Bank slip
+      fields:
+        cpf_cnpj: CPF/CNPJ
+      errors:
+        cpf_cnpj:
+          required: CPF/CNPJ is required
+      charge: '[Bank Slip] Invoice -> %{invoice} -> Client=%{client} -> Bank slip issued'

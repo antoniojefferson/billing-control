@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= content_for(:title) || "Teste Ruby Antonio" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css", rel: "stylesheet", crossorigin: "anonymous" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="bootstrap">
+    <header class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top py-3">
+      <nav class="container-xxl bd-gutter flex-wrap flex-lg-nowrap">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenuSystem" aria-controls="navbarMenuSystem" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMenuSystem">
+          <a class="navbar-brand fw-bold" href="<%= root_path %>">
+            <i class="bi bi-bank2 me-2"></i>
+            <%= t('project_name') %>
+          </a>
+
+          <%= render_menus(params) %>
+
+          <div class="d-flex">
+            <% supported_locales = I18n.available_locales.map(&:to_s) %>
+            <% labels_map = t('locales', default: {}).stringify_keys %>
+
+            <select
+              class="form-select form-select-sm bg-transparent text-white border-light"
+              data-controller="locale-select"
+              data-locale-select-supported-value="<%= supported_locales.to_json %>"
+              data-locale-select-labels-value="<%= labels_map.to_json %>"
+              data-locale-select-fallback-value="<%= I18n.default_locale %>"
+              data-action="change->locale-select#change">
+            </select>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main className="h-100 d-flex flex-column">
+      <%= yield %>
+    </main>
+  </body>
+</html>

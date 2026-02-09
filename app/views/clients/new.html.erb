@@ -1,0 +1,8 @@
+<section class='container h-75'>
+  <%= render  'shared/header',
+    title: t('view.client.new.title'),
+    description: t('view.client.new.description')
+  %>
+
+  <%= render  'clients/partials/form', action: :new  %>
+</section>

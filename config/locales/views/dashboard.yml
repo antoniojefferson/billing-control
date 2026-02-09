@@ -1,0 +1,29 @@
+pt-BR:
+  view:
+    dashboard:
+      index:
+        title: Painéis
+        description: Seja bem vindo, veja a contagem de clientes registrados.
+        message: 'Seja bem vindo ao sistema %{name}, para iniciarmos acesse o menu clientes.'
+        cards:
+          total_clients: Clientes cadastrados
+          total_clients_invoiced: Clientes faturados
+          total_clients_processing: Clientes em processo
+          total_clients_not_invoiced: Clientes não faturados
+        buttons:
+          export_csv: Exportar CSV mês atual
+
+en-US:
+  view:
+    dashboard:
+      index:
+        title: Dashboards
+        description: Welcome, see the registered client count.
+        message: 'Welcome to the %{name} system, to get started access the clients menu.'
+        cards:
+          total_clients: Registered clients
+          total_clients_invoiced: Invoiced clients
+          total_clients_processing: In Process clients
+          total_clients_not_invoiced: Uninvoiced clients
+        buttons:
+          export_csv: Export CSV current month

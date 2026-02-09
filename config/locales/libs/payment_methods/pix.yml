@@ -1,0 +1,22 @@
+pt-BR:
+  payment_methods:
+    pix:
+      label: PIX
+      fields:
+        key_pix: Chave PIX
+      errors:
+        field:
+          key_pix:
+            required: Chave PIX é obrigatória
+      charge: '[PIX] Fatura -> %{invoice} -> Cliente=%{client} -> PIX recebido'
+en-US:
+  payment_methods:
+    pix:
+      label: PIX
+      fields:
+        key_pix: Key PIX
+      errors:
+        field:
+          key_pix:
+            required: Key PIX is mandatory
+      charge: '[PIX] Invoice -> %{invoice} -> Client=%{client} -> PIX received'

@@ -1,0 +1,58 @@
+<%= form_with(model: @client, data: { 
+    turbo: true, 
+    controller: "loading", 
+    action: "turbo:submit-start->loading#submitStart turbo:submit-end->loading#submitEnd"
+  }) do |form| %>
+  <div class='row'>
+    <div class='col-12 mb-3'>
+      <%= form_field(form, :name, t('activerecord.attributes.client.name')) %>
+    </div>
+  </div>
+
+  <div class='row'
+    data-controller='payment-fields'
+    data-payment-fields-locale-value='<%= I18n.locale %>'>
+    <div class='col-3 col-sm-12 col-md-3 mb-3'>
+      <%= form_field(
+        form,
+        :due_day,
+        t('activerecord.attributes.client.due_day'),
+        :number_field,
+        {},
+        help_message: t('activerecord.models.client.messages.double_due_date')
+      ) %>
+    </div>
+
+    <div class='col-9 col-sm-12 col-md-9 mb-3'>
+      <%= form_select_field(
+        form,
+        :payment_method_key,
+        t('activerecord.attributes.client.payment_method_key'),
+        PaymentMethods::Registry.options_for_select,
+        t('actions.select'),
+        { data: { payment_fields_target: 'select', current: @client.payment_method_key } }
+      ) %>
+    </div>
+
+    <div class='col-12 mb-3'>
+      <div
+        class='row'
+        data-payment-fields-target='container'
+        data-initial='<%= (@client.payment_strategy_class&.form_fields(@client.payment_method_settings) || []).to_json %>'
+        data-errors='<%= (@client&.errors&.messages[:payment_method_settings] || []).to_json %>'></div>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='col-12 mb-3'>
+      <div class='form-check form-switch'>
+        <%= form.label :active, t('activerecord.attributes.client.active'), class: 'form-check-label fw-bold' %>
+        <%= form.check_box :active, class: 'form-check-input', role: 'switch' %>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <%= render 'clients/partials/action_foolter', action: action %>
+<% end %>

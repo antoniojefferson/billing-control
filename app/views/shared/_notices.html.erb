@@ -1,0 +1,23 @@
+<% if flash[:notice] || flash[:alert] %>
+  <div class='row mt-3'>
+    <div class='col-12'>
+      <% if flash[:notice] %>
+        <div class="alert alert-success d-flex align-items-center" role='alert'>
+          <%= render_icon('check-circle-fill') %>
+          <div>
+            <%= flash[:notice] %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <div class="alert alert-danger d-flex align-items-center" role='alert'>
+          <%= render_icon('exclamation-triangle-fill') %>
+          <div>
+            <%= flash[:alert]['error'] %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

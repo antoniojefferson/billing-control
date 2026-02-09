@@ -1,0 +1,61 @@
+pt-BR:
+  activerecord:
+    models:
+      client:
+        one: Cliente
+        other: Clientes
+        messages:
+          active:
+            yes: Sim
+            no: Não
+          created: Cliente criado com sucesso!
+          updated: Cliente atualizado com sucesso!
+          destroy: Cliente excluído!
+          empty: Nenhum cliente cadastrado!
+          not_found: Cliente não encontrado!
+          double_due_date: Quando um campo dia de vencimento vem na forma de pagamento os dois tem que ser preenchidos mas o que prevalece é o campo da forma de pagamento.
+    attributes:
+      client:
+        name: Nome
+        due_day: Dia do vencimento
+        payment_method_key: Método de pagamento
+        payment_method_settings: Configurações da forma de pagamento
+        active: Ativo
+        invoiced: Faturado
+    errors:
+      models:
+        client:
+          attributes:
+            due_day:
+              inclusion: o dia de vencimento precisa estar no intervalo entre 01 e 28
+
+en-US:
+  activerecord:
+    models:
+      client:
+        one: Client
+        other: Clients
+        messages:
+          active:
+            yes: 'Yes'
+            no: Not
+          created: Client created successfully!
+          updated: Client updated successfully!
+          destroy: Client excluded!
+          empty: No registered client!
+          not_found: Client not found!
+          double_due_date: When a due date field appears in the payment method, both must be filled in, but the payment method field prevails.
+    attributes:
+      client:
+        name: Name
+        due_day: Due day
+        payment_method_key: Payment method
+        payment_method_settings: Payment method settings
+        active: Active
+        invoiced: Invoiced
+    errors:
+      models:
+        client:
+          attributes:
+            due_day:
+              inclusion: the due date must be between 01 and 28

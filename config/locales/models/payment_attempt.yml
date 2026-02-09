@@ -1,0 +1,45 @@
+pt-BR:
+  activerecord:
+    models:
+      payment_attempt:
+        one: Tentativa de pagamento
+        other: Tentativas de pagamento
+        messages: ''
+    attributes:
+      payment_attempt:
+        invoice_id: Fatura
+        attempt_number: Número da tentativa
+        status:
+          label: Status
+          value:
+            success: Sucesso
+            processing: Processando
+            failure: Falha
+        error_message: Mensagem de erro
+        performed_at: Realizado em
+    errors:
+      models:
+        payment_attempt: ''
+
+en-US:
+  activerecord:
+    models:
+      payment_attempt:
+        one: Payment attempt
+        other: Payment attempts
+        messages: ''
+    attributes:
+      payment_attempt:
+        invoice_id: Invoice
+        attempt_number: Attempt number
+        status:
+          label: Status
+          value:
+            success: Success
+            processing: Processing
+            failure: Failure
+        error_message: Error message
+        performed_at: Performed at
+    errors:
+      models:
+        payment_attempt: ''

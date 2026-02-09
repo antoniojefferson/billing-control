@@ -1,0 +1,45 @@
+pt-BR:
+  payment_methods:
+    credit_card:
+      label: Cartão de crédito
+      fields:
+        holder_name: Nome impresso
+        last4: 4 últimos dígitos do cartão
+        card_flag: Bandeira do cartão
+        due_day: Dia de vencimento do cartão
+      errors:
+        field:
+          holder_name:
+            required: Nome impresso é obrigatório
+          last4:
+            required: 4 últimos dígitos do cartão são obrigatórios
+            necessary_digits: Este campo precisa ter exatos 4 digitos
+          card_flag:
+            required: Bandeira do cartão é obrigatório
+          due_day:
+            required: Dia de vencimento do cartão é obrigatório
+            interval: Dia de vencimento do cartão precisa estar no intervalo entre 01 e 28
+      charge: '[Cartão de crédito] Fatura -> %{invoice} -> Cliente=%{client} -> Cartão de crédito debitado'
+
+en-US:
+  payment_methods:
+    credit_card:
+      label: Credit card
+      fields:
+        holder_name: Holder name
+        last4: Last 4 digits of the card
+        card_flag: Card flag
+        due_day: Card due day
+      errors:
+        field:
+          holder_name:
+            required: Holder name is mandatory
+          last4:
+            required: Last 4 digits of the card are mandatory
+            necessary_digits: This field must have exactly 4 digits
+          card_flag:
+            required: Card flag is mandatory
+          due_day:
+            required: Card due day is mandatory
+            interval: Card due day must be between 01 and 28
+      charge: '[Credit Card] Invoice -> %{invoice} -> Client=%{client} -> Credit card debited'

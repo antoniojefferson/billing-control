@@ -1,0 +1,112 @@
+<div class='row'>
+  <div class='col-12'>
+    <p class='text-muted fs-1 border-bottom'><%= @client.name %></p>
+  </div>
+
+  <div class='col-4 col-sm-12 col-md-4'>
+    <p class='mb-0 fw-bold'><%= t('activerecord.attributes.client.due_day') %></p>
+    <p class='text-muted'><%= @client.due_day %></p>
+  </div>
+
+  <div class='col-4 col-sm-12 col-md-4'>
+    <p class='mb-0 fw-bold'><%= t('activerecord.attributes.client.payment_method_key') %></p>
+    <p class='text-muted'><%= @client.payment_method_key %></p>
+  </div>
+  
+  <div class='col-4 col-sm-12 col-md-4'>
+    <p class='mb-0 fw-bold'><%= t('activerecord.attributes.client.active') %></p>
+    <p class='text-muted'>
+      <%= render_badge_active(@client.active) %>
+    </p>
+  </div>
+
+  <% if @client.invoices.present? %>
+    <div class='col-12 mb-2'>
+      <p class='mb-0 fs-2'>
+        <%= t('activerecord.models.invoice.other') %>
+      </p>
+    </div>
+
+    <div class='col-12'>
+      <div class='accordion' id='accordion_invoices'>
+        <% @client.invoices.each_with_index do |invoice, index| %>
+          <div class="accordion-item">
+            <h2 class='accordion-header'>
+              <button class='accordion-button fw-bold' type='button' data-bs-toggle='collapse' data-bs-target='#collapse_<%= index %>' aria-expanded='true' aria-controls='collapse_<%= index %>'>
+                <%= t('activerecord.models.invoice.one') %> <%= invoice&.billing_month&.strftime('%m/%Y') %>
+              </button>
+            </h2>
+            <div id='collapse_<%= index %>' class='accordion-collapse collapse <%= 'show' if index == @client.invoices.size - 1 %>' data-bs-parent='#accordion_invoices'>
+              <div class='accordion-body'>
+                <div class='row'>
+                  <div class='col-4 col-sm-12 col-md-4'>
+                    <p class='mb-0 fw-bold'>
+                      <%= t('activerecord.attributes.invoice.billing_month') %>
+                    </p>
+                    <p class='text-muted'><%= invoice&.billing_month&.strftime('%m/%Y') %></p>
+                  </div>
+
+                  <div class='col-4 col-sm-12 col-md-4'>
+                    <p class='mb-0 fw-bold'>
+                      <%= t('activerecord.attributes.invoice.status.label') %>
+                    </p>
+                    <p class='text-muted'>
+                      <%= render_billing_status(
+                        path_i18n: 'activerecord.attributes.invoice.status.value',
+                        status: invoice&.status
+                      ) %>
+                    </p>
+                  </div>
+
+                  <div class='col-4 col-sm-12 col-md-4'>
+                    <p class='mb-0 fw-bold'>
+                      <%= t('activerecord.attributes.invoice.amount_cents') %>
+                    </p>
+                    <p class='text-muted'>
+                      R$ <%= invoice&.amount_cents / 100 %>
+                    </p>
+                  </div>
+
+                  <% if invoice&.payment_attempts.present? %>
+                    <div class='col-12'>
+                      <p class='fw-bold fs-3 border-bottom'>
+                        <%= t('activerecord.models.payment_attempt.other') %>
+                      </p>
+                    </div>
+
+                    <div class='col-12'>
+                      <table class='table table-striped'>
+                        <thead>
+                          <tr>
+                            <th scope='col fw-bold'>#</th>
+                            <th scope='col'><%= t('activerecord.attributes.payment_attempt.status.label') %></th>
+                            <th scope='col'><%= t('activerecord.attributes.payment_attempt.performed_at') %></th>
+                            <th scope='col'><%= t('activerecord.attributes.payment_attempt.error_message') %></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% invoice.payment_attempts.each_with_index do |attempt, index| %>
+                            <tr>
+                              <td class='fw-bold'><%= index + 1 %></td>
+                              <td><%= render_billing_status(
+                                path_i18n: 'activerecord.attributes.payment_attempt.status.value',
+                                status: attempt&.status
+                              ) %></td>
+                              <td><%= attempt&.performed_at.strftime('%d/%m/%Y %H:%M:%S') %></td>
+                              <td><span class='text-danger'><%= attempt&.error_message %></span></td>
+                            </tr>
+                          <% end %>
+                        </tbody>
+                      </table>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+</div>

@@ -1,0 +1,39 @@
+pt-BR:
+  activerecord:
+    models:
+      invoice:
+        one: Fatura
+        other: Faturas
+    attributes:
+      invoice:
+        client_id: Cliente
+        billing_month: Mês de faturamento
+        status:
+          label: Status
+          value:
+            pending: Pendente
+            processing: Processando
+            success: Concluído
+            failure: Falha
+        amount_cents: Valor em centavos
+        last_error: Último erro
+
+en-US:
+  activerecord:
+    models:
+      invoice:
+        one: Invoice
+        other: Invoices
+    attributes:
+      invoice:
+        client_id: Client
+        billing_month: Billing month
+        status:
+          label: Status
+          value:
+            pending: Pending
+            processing: Processing
+            success: Success
+            failure: Failure
+        amount_cents: Amount in cents
+        last_error: Last error

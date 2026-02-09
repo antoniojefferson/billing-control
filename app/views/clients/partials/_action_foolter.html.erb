@@ -1,0 +1,20 @@
+<div class='d-flex justify-content-between'>
+  <% if local_assigns.key?(:invoiced) && invoiced %>
+    <div></div>
+  <% else %>
+    <% if local_assigns.key?(:action) && action == :show %>
+      <%= link_to edit_client_path(@client), class: 'btn btn-outline-primary' do %>
+        <%= render_icon('pencil-fill') %>
+        <%= t('buttons.edit') %>
+      <% end %>
+    <% else %>
+      <%= render_submit_button(t('buttons.save'), 'floppy2-fill', 'btn-outline-primary') %>
+    <% end %>
+  <% end %>
+
+
+  <%= link_to clients_path, class: 'btn btn-outline-secondary' do %>
+    <%= render_icon('arrow-left') %>
+    <%= t('view.client.buttons.back') %>
+  <% end %>
+</div>

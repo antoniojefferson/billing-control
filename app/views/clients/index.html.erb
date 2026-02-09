@@ -1,0 +1,18 @@
+<section class='container h-75'>
+  <% new_client = link_to new_client_path, class: 'btn btn-primary btn-sm' do %>
+    <%= render_icon('person-plus-fill') %>
+    <%= t('view.client.buttons.register') %>
+  <% end %>
+
+  <%= render  'shared/header',
+    title: t('view.client.index.title'),
+    description: t('view.client.index.description'),
+    custom_button: @clients.present? ? new_client : nil
+  %>
+
+  <% if @clients.present? %>
+    <%= render  'clients/partials/data_list' %>
+  <% else %>
+    <%= render  'clients/partials/empty_data_list' %>
+  <% end %>
+</section>

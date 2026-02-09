@@ -1,0 +1,66 @@
+<div data-controller='delete-modal' data-delete-modal-locale-value='<%= I18n.locale %>'>
+  <div class='row'>
+    <div class='col-12 d-flex justify-content-end mb-3'>
+      <%=
+        link_to t('view.dashboard.index.buttons.export_csv'),
+        billed_clients_reports_path(format: :csv, month: Date.today),
+        class: 'btn btn-outline-primary'
+      %>
+    </div>
+
+    <div class='col-12'>
+      <table class='table table-striped'>
+        <thead>
+          <tr>
+            <th scope='col fw-bold'>#</th>
+            <th scope='col'><%= t('activerecord.attributes.client.name') %></th>
+            <th scope='col'><%= t('activerecord.attributes.client.due_day') %></th>
+            <th scope='col'><%= t('activerecord.attributes.client.payment_method_key') %></th>
+            <th scope='col'><%= t('activerecord.attributes.client.active') %></th>
+            <th scope='col'><%= t('activerecord.attributes.client.invoiced') %></th>
+            <th scope='col'> </th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @clients.each_with_index do |client, index| %>
+            <tr>
+              <td class='fw-bold'><%= index + 1 %></td>
+              <td><%= client.name %></td>
+              <td><%= client.due_day %></td>
+              <td><%= client.payment_method_key %></td>
+              <td><%= render_badge_active(client.active) %></td>
+
+              <% if client.invoiced? %>
+                <td><%= render_billing_status(
+                  path_i18n: 'activerecord.attributes.invoice.status.value',
+                  status: client.invoices&.last&.status
+                ) %></td>
+              <% else %>
+                <td></td>
+              <% end %>
+
+              <td>
+                <%= link_to client_path(client), class: 'btn btn-sm btn-outline-primary' do %>
+                  <%= render_icon('eye-fill', no_margin: true) %>
+                <% end %>
+
+                <%= link_to '',
+                  id: 'delete-btn',
+                  data: {
+                    action: 'click->delete-modal#setRecordId',
+                    'bs-toggle': 'modal',
+                    'bs-target': '#delete-modal',
+                    id: client.id
+                  }, class: 'btn btn-sm btn-outline-danger' do %>
+                  <%= render_icon('trash-fill', no_margin: true) %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <%= render 'clients/partials/delete_modal' %>
+</div>

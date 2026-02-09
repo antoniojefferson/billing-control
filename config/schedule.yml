@@ -1,0 +1,4 @@
+billing_daily_enqueue_job:
+  cron: "* * * * *"
+  class: "Billing::DailyEnqueueJob"
+  description: "Collects and executes billing for all unbilled customers for the day."

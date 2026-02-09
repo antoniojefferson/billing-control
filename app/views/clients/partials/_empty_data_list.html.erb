@@ -1,0 +1,17 @@
+<div class='w-100 h-100 d-flex justify-content-center align-items-center flex-column'>
+  <%=
+    image_tag 'svgs/no_data.svg',
+    class: 'img-fluid',
+    alt: t('activerecord.models.client.messages.empty'),
+    style: 'max-width: 250px;'
+  %>
+
+  <h4 class='text-center text-muted mt-3'>
+    <%= t('activerecord.models.client.messages.empty') %>
+  </h4>
+
+  <%= link_to new_client_path, class: 'btn btn-primary mt-3' do %>
+    <%= render_icon('person-plus-fill') %>
+    <%= t('view.client.buttons.register') %>
+  <% end %>
+</div>

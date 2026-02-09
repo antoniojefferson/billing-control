@@ -1,0 +1,13 @@
+// Entry point for your Sass build
+// $primary: #0e728b;
+// $font-size-base: 1rem;
+
+@import "bootstrap/scss/bootstrap";
+
+html, body {
+  height: 100%;
+
+  main {
+    height: 90%;
+  }
+}

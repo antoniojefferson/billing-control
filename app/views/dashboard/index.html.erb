@@ -1,0 +1,56 @@
+<section class='container h-75'>
+  <h1><%= t('view.dashboard.index.title') %></h1>
+  <p><%= t('view.dashboard.index.description') %></p>
+
+  <div class='row'>
+    <div class='col-12 col-md-3 mb-3'>
+      <div class='card text-bg-primary w-100'>
+        <div class='card-body'>
+          <h5 class='card-title'><%= t('view.dashboard.index.cards.total_clients') %></h5>
+          <h3 class='card-subtitle fw-bold'>
+            <%= @total_clients %>
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class='col-12 col-md-3 mb-3'>
+      <div class='card text-bg-success w-100'>
+        <div class='card-body'>
+          <h5 class='card-title'><%= t('view.dashboard.index.cards.total_clients_invoiced') %></h5>
+          <h3 class='card-subtitle fw-bold'>
+            <%= @total_client_invoiced %>
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class='col-12 col-md-3 mb-3'>
+      <div class='card text-bg-info w-100'>
+        <div class='card-body'>
+          <h5 class='card-title'><%= t('view.dashboard.index.cards.total_clients_processing') %></h5>
+          <h3 class='card-subtitle fw-bold'>
+            <%= @total_client_processing %>
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <div class='col-12 col-md-3 mb-3'>
+      <div class='card text-bg-warning w-100'>
+        <div class='card-body'>
+          <h5 class='card-title'><%= t('view.dashboard.index.cards.total_clients_not_invoiced') %></h5>
+          <h3 class='card-subtitle fw-bold'>
+            <%= @total_client_no_invoice %>
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class='w-100 h-100 d-flex justify-content-center align-items-center flex-column'>
+    <h4 class='text-center text-primary fw-bold w-75'>
+      <%= t('view.dashboard.index.message', name: t('project_name')) %>
+    </h4>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<section class='container h-75'>
+  <%= render  'shared/header',
+    title: t('view.client.show.title'),
+    description: t('view.client.show.description')
+  %>
+
+  <%= render 'clients/partials/detailing' %>
+
+  <hr />
+
+  <%= render 'clients/partials/action_foolter', action: :show, invoiced: @client.invoiced? %>
+</section>

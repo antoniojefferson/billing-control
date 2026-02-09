@@ -1,0 +1,15 @@
+<%= render  'shared/notices' %>
+
+<div class='d-flex justify-content-between align-items-center'>
+  <h1><%= title %></h1>
+
+  <% if defined?(custom_button) && custom_button.present? %>
+    <%= custom_button %>
+  <% end %>
+</div>
+
+<% if defined?(description) && description.present? %>
+  <p><%= description %></p>
+<% end %>
+
+<hr />

@@ -1,0 +1,41 @@
+pt-BR:
+  view:
+    client:
+      index:
+        title: Clientes
+        description: Lista de todos os clientes registrados para faturamento.
+      show:
+        title: Detalhes do cliente
+        description: Exibe os detalhes do cliente.
+      new:
+        title: Cadastrar cliente
+        description: Crie um novo cliente e defina seus dados de faturamento.
+      edit:
+        title: Editar cliente
+      delete:
+        title: Deletar cliente?
+        confirm: Tem certeza de que deseja excluir estes registros? Este processo não pode ser desfeito.
+      buttons:
+        register: Cadastrar
+        back: Lista de clientes
+
+en-US:
+  view:
+    client:
+      index:
+        title: Client
+        description: List of all clients registered for billing.
+      show:
+        title: Client details
+        description: Displays client details.
+      new:
+        title: Register client
+        description: Create a new client and set your billing details.
+      edit:
+        title: Edite client
+      delete:
+        title: Delete client?
+        confirm: Are you sure you want to delete these records? This process cannot be undone.
+      buttons:
+        register: Register
+        back: Client list
