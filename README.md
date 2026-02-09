@@ -70,7 +70,7 @@ Ref: payment_attempts.invoice_id > invoices.id
 ```
 
 
-<img src="https://github.com/monde-testes/teste-ruby-antonio/blob/main/app/assets/images/svgs/diagram.svg" alt="Logo do Projeto" width="650" height="650">
+<img src="https://github.com/monde-testes/billing-control/blob/main/app/assets/images/svgs/diagram.svg" alt="Logo do Projeto" width="650" height="650">
 
 ## Executando projeto com docker
 Você precisa do seguinte:
