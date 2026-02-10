@@ -59,7 +59,7 @@ group :development, :test do
   gem 'rubocop', '~> 1.80', require: false
   gem 'rubocop-factory_bot', '~> 2.27', require: false
   gem 'rubocop-performance', '~> 1.26', require: false
-  gem 'rubocop-rails', '~> 2.31', require: false
+  gem 'rubocop-rails', '~> 2.34', require: false
   gem 'rubocop-rspec', '~> 3.7', require: false
   gem 'rubocop-rails-omakase', require: false
   gem 'dotenv-rails'
